@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TechNova</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    backdrop-filter:blur(20px);
+    background:rgba(0,0,0,0.55);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#00aaff;
+}
+
+.nav-links{
+    display:flex;
+    gap:35px;
+}
+
+.nav-links a{
+    color:#fff;
+    text-decoration:none;
+    transition:0.3s;
+    font-size:15px;
+}
+
+.nav-links a:hover{
+    color:#00aaff;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1600&auto=format&fit=crop')
+    center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero h1{
+    font-size:75px;
+    line-height:1.1;
+    margin-bottom:25px;
+    font-weight:700;
+}
+
+.hero p{
+    font-size:20px;
+    color:#ddd;
+    margin-bottom:40px;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:16px 38px;
+    border-radius:40px;
+    text-decoration:none;
+    transition:0.3s;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:#00aaff;
+    color:#fff;
+}
+
+.btn-primary:hover{
+    background:#0088cc;
+}
+
+.btn-secondary{
+    border:1px solid rgba(255,255,255,0.3);
+    color:#fff;
+}
+
+.btn-secondary:hover{
+    background:#fff;
+    color:#000;
+}
+
+/* SECTION */
+
+.section{
+    padding:120px 60px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#aaa;
+}
+
+/* PRODUCTS */
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+}
+
+.product-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.4s;
+    backdrop-filter:blur(10px);
+}
+
+.product-card:hover{
+    transform:translateY(-12px);
+    border-color:#00aaff;
+    box-shadow:0 10px 40px rgba(0,170,255,0.2);
+}
+
+.product-card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.product-content{
+    padding:30px;
+}
+
+.product-content h3{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.product-content p{
+    color:#bbb;
+    margin-bottom:20px;
+}
+
+.price{
+    color:#00aaff;
+    font-size:26px;
+    font-weight:700;
+}
+
+/* FEATURES */
+
+.features{
+    background:#050505;
+}
+
+.features-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.feature-card{
+    background:linear-gradient(145deg,#0a0a0a,#111);
+    padding:40px 30px;
+    border-radius:25px;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.feature-card:hover{
+    transform:translateY(-10px);
+    border-color:#00aaff;
+}
+
+.feature-icon{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.feature-card h3{
+    margin-bottom:15px;
+}
+
+/* BANNER */
+
+.banner{
+    height:550px;
+    background:
+    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=1600&auto=format&fit=crop')
+    center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.banner-content{
+    max-width:700px;
+}
+
+.banner h2{
+    font-size:58px;
+    margin-bottom:20px;
+}
+
+.banner p{
+    color:#ddd;
+    margin-bottom:35px;
+    font-size:20px;
+}
+
+/* NEWS */
+
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.news-card{
+    background:#111;
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.news-card:hover{
+    transform:translateY(-10px);
+}
+
+.news-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.news-content{
+    padding:25px;
+}
+
+.news-content h3{
+    margin-bottom:15px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#050505;
+    padding:70px 20px;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+footer h2{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+footer p{
+    color:#888;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .section{
+        padding:90px 20px;
+    }
+
+    .section-title h2{
+        font-size:36px;
+    }
+
+    .banner h2{
+        font-size:42px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+
+        <div class="logo">
+            Tech<span>Nova</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#">Inicio</a>
+            <a href="#">Smartphones</a>
+            <a href="#">TVs</a>
+            <a href="#">Laptops</a>
+            <a href="#">AI</a>
+            <a href="#">Soporte</a>
+        </div>
+
+    </div>
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>La nueva era de la tecnología inteligente</h1>
+
+        <p>
+            Smartphones, pantallas y dispositivos premium impulsados por inteligencia artificial.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#" class="btn btn-primary">Comprar ahora</a>
+            <a href="#" class="btn btn-secondary">Explorar</a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Productos Destacados</h2>
+        <p>Diseño premium + potencia extrema</p>
+    </div>
+
+    <div class="products-grid">
+
+        <div class="product-card">
+
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="product-content">
+                <h3>Nova X Ultra</h3>
+                <p>Cámara AI de nueva generación y pantalla AMOLED 144Hz.</p>
+                <div class="price">$1,299</div>
+            </div>
+
+        </div>
+
+        <div class="product-card">
+
+            <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="product-content">
+                <h3>Vision OLED 8K</h3>
+                <p>Experiencia cinematográfica inmersiva con IA visual.</p>
+                <div class="price">$2,499</div>
+            </div>
+
+        </div>
+
+        <div class="product-card">
+
+            <img src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="product-content">
+                <h3>NovaBook Pro</h3>
+                <p>Potencia profesional ultradelgada para productividad extrema.</p>
+                <div class="price">$1,899</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section features">
+
+    <div class="section-title">
+        <h2>Experiencia AI</h2>
+        <p>Innovación integrada en cada dispositivo</p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Rendimiento Inteligente</h3>
+            <p>Procesadores optimizados con IA para máxima velocidad.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📷</div>
+            <h3>Cámara AI</h3>
+            <p>Fotografía computacional avanzada con mejoras automáticas.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔋</div>
+            <h3>Batería Adaptativa</h3>
+            <p>Mayor autonomía gracias a aprendizaje inteligente.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>Ecosistema Conectado</h3>
+            <p>Conecta todos tus dispositivos de forma fluida.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="banner">
+
+    <div class="banner-content">
+
+        <h2>Inteligencia Artificial para todos</h2>
+
+        <p>
+            Tecnología premium diseñada para simplificar tu vida.
+        </p>
+
+        <a href="#" class="btn btn-primary">
+            Descubrir AI
+        </a>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Últimas Noticias</h2>
+        <p>Novedades y lanzamientos</p>
+    </div>
+
+    <div class="news-grid">
+
+        <div class="news-card">
+
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="news-content">
+                <h3>Nueva línea AI 2026</h3>
+                <p>Conoce los dispositivos más inteligentes de la nueva generación.</p>
+            </div>
+
+        </div>
+
+        <div class="news-card">
+
+            <img src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="news-content">
+                <h3>Experiencia OLED inmersiva</h3>
+                <p>Calidad visual revolucionaria para entretenimiento premium.</p>
+            </div>
+
+        </div>
+
+        <div class="news-card">
+
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="news-content">
+                <h3>Hogar inteligente conectado</h3>
+                <p>Automatiza tu vida con ecosistemas inteligentes integrados.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h2>TechNova</h2>
+
+    <p>
+        Innovación, diseño y tecnología premium.
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 Todos los derechos reservados
+    </p>
+
+</footer>
+
+<script>
+
+const cards = document.querySelectorAll('.product-card');
+
+cards.forEach(card => {
+
+    card.addEventListener('mousemove', () => {
+        card.style.transform = 'translateY(-12px) scale(1.02)';
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0px) scale(1)';
+    });
+
+});
+
+</script>
+
+</body>
+</html>
