@@ -1,585 +1,802 @@
+
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>TechNova</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
-
-body{
-    background:#000;
-    color:#fff;
-    overflow-x:hidden;
-}
-
-/* NAVBAR */
-
-header{
-    position:fixed;
-    top:0;
-    width:100%;
-    z-index:1000;
-    backdrop-filter:blur(20px);
-    background:rgba(0,0,0,0.55);
-    border-bottom:1px solid rgba(255,255,255,0.1);
-}
-
-.navbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:18px 60px;
-}
-
-.logo{
-    font-size:28px;
-    font-weight:700;
-    letter-spacing:1px;
-}
-
-.logo span{
-    color:#00aaff;
-}
-
-.nav-links{
-    display:flex;
-    gap:35px;
-}
-
-.nav-links a{
-    color:#fff;
-    text-decoration:none;
-    transition:0.3s;
-    font-size:15px;
-}
-
-.nav-links a:hover{
-    color:#00aaff;
-}
-
-/* HERO */
-
-.hero{
-    height:100vh;
-    background:
-    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.75)),
-    url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1600&auto=format&fit=crop')
-    center/cover;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:20px;
-}
-
-.hero-content{
-    max-width:850px;
-}
-
-.hero h1{
-    font-size:75px;
-    line-height:1.1;
-    margin-bottom:25px;
-    font-weight:700;
-}
-
-.hero p{
-    font-size:20px;
-    color:#ddd;
-    margin-bottom:40px;
-}
-
-.hero-buttons{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    flex-wrap:wrap;
-}
-
-.btn{
-    padding:16px 38px;
-    border-radius:40px;
-    text-decoration:none;
-    transition:0.3s;
-    font-weight:600;
-}
-
-.btn-primary{
-    background:#00aaff;
-    color:#fff;
-}
-
-.btn-primary:hover{
-    background:#0088cc;
-}
-
-.btn-secondary{
-    border:1px solid rgba(255,255,255,0.3);
-    color:#fff;
-}
-
-.btn-secondary:hover{
-    background:#fff;
-    color:#000;
-}
-
-/* SECTION */
-
-.section{
-    padding:120px 60px;
-}
-
-.section-title{
-    text-align:center;
-    margin-bottom:70px;
-}
-
-.section-title h2{
-    font-size:48px;
-    margin-bottom:10px;
-}
-
-.section-title p{
-    color:#aaa;
-}
-
-/* PRODUCTS */
-
-.products-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:35px;
-}
-
-.product-card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:25px;
-    overflow:hidden;
-    transition:0.4s;
-    backdrop-filter:blur(10px);
-}
-
-.product-card:hover{
-    transform:translateY(-12px);
-    border-color:#00aaff;
-    box-shadow:0 10px 40px rgba(0,170,255,0.2);
-}
-
-.product-card img{
-    width:100%;
-    height:300px;
-    object-fit:cover;
-}
-
-.product-content{
-    padding:30px;
-}
-
-.product-content h3{
-    font-size:28px;
-    margin-bottom:15px;
-}
-
-.product-content p{
-    color:#bbb;
-    margin-bottom:20px;
-}
-
-.price{
-    color:#00aaff;
-    font-size:26px;
-    font-weight:700;
-}
-
-/* FEATURES */
-
-.features{
-    background:#050505;
-}
-
-.features-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:30px;
-}
-
-.feature-card{
-    background:linear-gradient(145deg,#0a0a0a,#111);
-    padding:40px 30px;
-    border-radius:25px;
-    transition:0.4s;
-    border:1px solid rgba(255,255,255,0.05);
-}
-
-.feature-card:hover{
-    transform:translateY(-10px);
-    border-color:#00aaff;
-}
-
-.feature-icon{
-    font-size:45px;
-    margin-bottom:20px;
-}
-
-.feature-card h3{
-    margin-bottom:15px;
-}
-
-/* BANNER */
-
-.banner{
-    height:550px;
-    background:
-    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.8)),
-    url('https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=1600&auto=format&fit=crop')
-    center/cover;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-}
-
-.banner-content{
-    max-width:700px;
-}
-
-.banner h2{
-    font-size:58px;
-    margin-bottom:20px;
-}
-
-.banner p{
-    color:#ddd;
-    margin-bottom:35px;
-    font-size:20px;
-}
-
-/* NEWS */
-
-.news-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:30px;
-}
-
-.news-card{
-    background:#111;
-    border-radius:25px;
-    overflow:hidden;
-    transition:0.3s;
-}
-
-.news-card:hover{
-    transform:translateY(-10px);
-}
-
-.news-card img{
-    width:100%;
-    height:230px;
-    object-fit:cover;
-}
-
-.news-content{
-    padding:25px;
-}
-
-.news-content h3{
-    margin-bottom:15px;
-}
-
-/* FOOTER */
-
-footer{
-    background:#050505;
-    padding:70px 20px;
-    text-align:center;
-    border-top:1px solid rgba(255,255,255,0.08);
-}
-
-footer h2{
-    font-size:38px;
-    margin-bottom:15px;
-}
-
-footer p{
-    color:#888;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:768px){
-
-    .navbar{
-        flex-direction:column;
-        gap:20px;
-        padding:20px;
-    }
-
-    .nav-links{
-        flex-wrap:wrap;
-        justify-content:center;
-    }
-
-    .hero h1{
-        font-size:48px;
-    }
-
-    .hero p{
-        font-size:18px;
-    }
-
-    .section{
-        padding:90px 20px;
-    }
-
-    .section-title h2{
-        font-size:36px;
-    }
-
-    .banner h2{
-        font-size:42px;
-    }
-}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purple Digital Thinking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* -----------------------------------------
+           1. VARIABLES Y CONFIGURACIÓN BASE
+        ----------------------------------------- */
+        :root {
+            --primary-purple: #7c00ff;
+            --dark-purple: #5600b3;
+            --gradient-card: linear-gradient(45deg, #7b00ff, #c000ff);
+            --bg-light: #f6f3ff;
+            --text-dark: #1e1e1e;
+            --text-muted: #555555;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* -----------------------------------------
+           2. HEADER Y NAVEGACIÓN
+        ----------------------------------------- */
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(124, 0, 255, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-main {
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--primary-purple);
+            line-height: 0.75;
+            letter-spacing: -1.5px;
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--primary-purple);
+            letter-spacing: 0.5px;
+            margin-left: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-purple);
+        }
+
+        /* Dropdown para Servicios */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #ffffff;
+            min-width: 220px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 10px 0;
+            margin-top: 15px;
+            z-index: 1100;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--bg-light);
+            color: var(--primary-purple);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* -----------------------------------------
+           3. SECCIÓN INICIO / HERO (Estilo Fiel)
+        ----------------------------------------- */
+        .hero {
+            width: 100%;
+            display: flex;
+            background-color: #ffffff;
+            position: relative;
+            min-height: calc(100vh - 90px);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 65%;
+            height: 100%;
+            background-color: var(--bg-light);
+            z-index: 1;
+        }
+
+        .hero-container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 60px 8%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text-card {
+            width: 45%;
+            background: transparent;
+            z-index: 5;
+            padding-right: 40px;
+        }
+
+        .hero-text-card h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero-text-card h1 {
+            font-size: 65px;
+            font-weight: 900;
+            color: var(--primary-purple);
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero-text-card p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 400px;
+        }
+
+        .btn-purple {
+            display: inline-block;
+            background-color: var(--primary-purple);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 8px 25px rgba(124, 0, 255, 0.25);
+            transition: var(--transition);
+        }
+
+        .btn-purple:hover {
+            background-color: var(--dark-purple);
+            transform: translateY(-2px);
+        }
+
+        .hero-image-wrapper {
+            width: 55%;
+            height: 500px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* -----------------------------------------
+           4. SECCIÓN ACERCA / LAS 3 BASES (Fusión completa)
+        ----------------------------------------- */
+        .acerca-hero {
+            background: linear-gradient(135deg, #7c00ff 0%, #c000ff 100%);
+            padding: 100px 8% 160px 8%;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .acerca-hero h2 {
+            font-size: 52px;
+            font-weight: 800;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.2;
+        }
+
+        .bases-section {
+            background-color: var(--bg-light);
+            padding: 0 8% 80px 8%;
+            margin-top: -80px; /* Sobrepone las tarjetas al banner */
+        }
+
+        .bases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .base-card {
+            background: #ffffff;
+            padding: 55px 35px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+            transition: var(--transition);
+        }
+
+        .base-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .base-card i {
+            font-size: 46px;
+            color: var(--primary-purple);
+            margin-bottom: 25px;
+        }
+
+        .base-card h3 {
+            font-size: 22px;
+            color: var(--primary-purple);
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .base-card p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* -----------------------------------------
+           5. SECCIÓN SOMOS PURPLE (100% Círculos)
+        ----------------------------------------- */
+        .somos-section {
+            padding: 100px 8% 60px 8%;
+            text-align: center;
+            background-color: var(--bg-light);
+        }
+
+        .somos-header {
+            margin-bottom: 70px;
+        }
+
+        .somos-header span {
+            color: var(--primary-purple);
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .somos-header h2 {
+            font-size: 45px;
+            font-weight: 900;
+            color: var(--primary-purple);
+            margin-top: 8px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .circle-stat {
+            width: 140px;
+            height: 140px;
+            border: 10px solid var(--primary-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-purple);
+        }
+
+        .stat-info h4 {
+            font-size: 22px;
+            color: var(--primary-purple);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .stat-info p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* -----------------------------------------
+           6. SECCIONES COMUNES (Cabeceras Dobles)
+        ----------------------------------------- */
+        .section-padding {
+            padding: 100px 8%;
+        }
+
+        .section-header {
+            display: grid;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 60px;
+            align-items: start;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 52px;
+            font-weight: 900;
+            color: var(--primary-purple);
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .section-desc {
+            font-size: 20px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding-top: 10px;
+        }
+
+        /* -----------------------------------------
+           7. SECCIÓN SERVICIOS (Lo que hacemos)
+        ----------------------------------------- */
+        .services-section {
+            background-color: #ffffff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--bg-light);
+            padding: 45px 30px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            background-color: #ffffff;
+            box-shadow: 0 15px 35px rgba(124, 0, 255, 0.08);
+        }
+
+        .service-card h3 {
+            color: var(--primary-purple);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            min-height: 58px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* -----------------------------------------
+           8. SECCIÓN PORTAFOLIO (¿Cómo podemos ayudarte?)
+        ----------------------------------------- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.05);
+            aspect-ratio: 1 / 1;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* -----------------------------------------
+           9. SECCIÓN CONTACTO (¿Comenzamos un proyecto?)
+        ----------------------------------------- */
+        .contact-section {
+            padding: 0;
+            display: flex;
+            background-color: #ffffff;
+            min-height: 650px;
+            border-top: 1px solid #f0eaff;
+        }
+
+        .contact-left {
+            width: 35%;
+            background-color: var(--primary-purple);
+            color: #ffffff;
+            padding: 100px 5% 100px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-left h2 {
+            font-size: 54px;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -1px;
+        }
+
+        .btn-white {
+            display: inline-block;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            align-self: flex-start;
+        }
+
+        .btn-white:hover {
+            background-color: var(--text-dark);
+            color: #ffffff;
+        }
+
+        .contact-right {
+            width: 65%;
+            padding: 100px 8% 100px 5%;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 60px;
+        }
+
+        .info-pane h4 {
+            color: var(--primary-purple);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .info-pane p {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 45px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: var(--primary-purple);
+            font-size: 24px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--dark-purple);
+            transform: translateY(-3px);
+        }
+
+        .form-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 18px;
+            border: 1px solid #e2dbf0;
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition);
+            background-color: #ffffff;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 4px rgba(124, 0, 255, 0.08);
+        }
+
+        .form-group textarea {
+            height: 140px;
+            resize: none;
+        }
+
+        /* -----------------------------------------
+           10. ADAPTABILIDAD RESPONSIVE
+        ----------------------------------------- */
+        @media (max-width: 1200px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .bases-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-text-card h1 { font-size: 50px; }
+        }
+
+        @media (max-width: 992px) {
+            header { padding: 20px 5%; }
+            .hero { flex-direction: column; padding: 40px 5%; }
+            .hero::before { width: 100%; height: 50%; bottom: 0; top: auto; }
+            .hero-container { flex-direction: column; padding: 0; gap: 40px; }
+            .hero-text-card, .hero-image-wrapper { width: 100%; padding: 0; }
+            .hero-image-wrapper { height: 380px; }
+            .bases-section { margin-top: -40px; }
+            .bases-grid, .stats-grid { grid-template-columns: 1fr; }
+            .stat-item { flex-direction: column; text-align: center; }
+            .section-header { grid-template-columns: 1fr; gap: 15px; }
+            .section-title { font-size: 38px; }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-section { flex-direction: column; }
+            .contact-left, .contact-right { width: 100%; padding: 60px 5%; }
+            .contact-right { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        @media (max-width: 600px) {
+            .services-grid, .portfolio-grid { grid-template-columns: 1fr; }
+            .contact-left h2 { font-size: 38px; }
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-    <div class="navbar">
-
-        <div class="logo">
-            Tech<span>Nova</span>
-        </div>
-
-        <div class="nav-links">
-            <a href="#">Inicio</a>
-            <a href="#">Smartphones</a>
-            <a href="#">TVs</a>
-            <a href="#">Laptops</a>
-            <a href="#">AI</a>
-            <a href="#">Soporte</a>
-        </div>
-
-    </div>
-</header>
-
-<section class="hero">
-
-    <div class="hero-content">
-
-        <h1>La nueva era de la tecnología inteligente</h1>
-
-        <p>
-            Smartphones, pantallas y dispositivos premium impulsados por inteligencia artificial.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#" class="btn btn-primary">Comprar ahora</a>
-            <a href="#" class="btn btn-secondary">Explorar</a>
-        </div>
-
-    </div>
-
-</section>
-
-<section class="section">
-
-    <div class="section-title">
-        <h2>Productos Destacados</h2>
-        <p>Diseño premium + potencia extrema</p>
-    </div>
-
-    <div class="products-grid">
-
-        <div class="product-card">
-
-            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop">
-
-            <div class="product-content">
-                <h3>Nova X Ultra</h3>
-                <p>Cámara AI de nueva generación y pantalla AMOLED 144Hz.</p>
-                <div class="price">$1,299</div>
-            </div>
-
-        </div>
-
-        <div class="product-card">
-
-            <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?q=80&w=1200&auto=format&fit=crop">
-
-            <div class="product-content">
-                <h3>Vision OLED 8K</h3>
-                <p>Experiencia cinematográfica inmersiva con IA visual.</p>
-                <div class="price">$2,499</div>
-            </div>
-
-        </div>
-
-        <div class="product-card">
-
-            <img src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8?q=80&w=1200&auto=format&fit=crop">
-
-            <div class="product-content">
-                <h3>NovaBook Pro</h3>
-                <p>Potencia profesional ultradelgada para productividad extrema.</p>
-                <div class="price">$1,899</div>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<section class="section features">
-
-    <div class="section-title">
-        <h2>Experiencia AI</h2>
-        <p>Innovación integrada en cada dispositivo</p>
-    </div>
-
-    <div class="features-grid">
-
-        <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3>Rendimiento Inteligente</h3>
-            <p>Procesadores optimizados con IA para máxima velocidad.</p>
-        </div>
-
-        <div class="feature-card">
-            <div class="feature-icon">📷</div>
-            <h3>Cámara AI</h3>
-            <p>Fotografía computacional avanzada con mejoras automáticas.</p>
-        </div>
-
-        <div class="feature-card">
-            <div class="feature-icon">🔋</div>
-            <h3>Batería Adaptativa</h3>
-            <p>Mayor autonomía gracias a aprendizaje inteligente.</p>
-        </div>
-
-        <div class="feature-card">
-            <div class="feature-icon">🌐</div>
-            <h3>Ecosistema Conectado</h3>
-            <p>Conecta todos tus dispositivos de forma fluida.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<section class="banner">
-
-    <div class="banner-content">
-
-        <h2>Inteligencia Artificial para todos</h2>
-
-        <p>
-            Tecnología premium diseñada para simplificar tu vida.
-        </p>
-
-        <a href="#" class="btn btn-primary">
-            Descubrir AI
+    <header>
+        <a href="#" class="logo">
+            <div class="logo-main">purple.</div>
+            <div class="logo-sub">digital thinking</div>
         </a>
-
-    </div>
-
-</section>
-
-<section class="section">
-
-    <div class="section-title">
-        <h2>Últimas Noticias</h2>
-        <p>Novedades y lanzamientos</p>
-    </div>
-
-    <div class="news-grid">
-
-        <div class="news-card">
-
-            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
-
-            <div class="news-content">
-                <h3>Nueva línea AI 2026</h3>
-                <p>Conoce los dispositivos más inteligentes de la nueva generación.</p>
+        <nav>
+            <a href="#" class="active">Inicio</a>
+            <a href="#acerca">Acerca</a>
+            <div class="dropdown">
+                <span class="dropdown-trigger">Servicios <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i></span>
+                <div class="dropdown-menu">
+                    <a href="#servicios">Estrategia Digital</a>
+                    <a href="#servicios">Marketing de Contenidos</a>
+                    <a href="#servicios">Soluciones Web</a>
+                    <a href="#servicios">Producción Audiovisual</a>
+                </div>
             </div>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
 
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text-card">
+                <h3>We Think</h3>
+                <h1>Digital</h1>
+                <p>Creamos estrategias en medios digitales que generan alto impacto en tu público objetivo.</p>
+                <a href="#contacto" class="btn-purple">Contáctanos</a>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200" alt="Equipo de trabajo digital">
+            </div>
+        </div>
+    </section>
+
+    <section id="acerca" class="acerca-hero">
+        <h2>Todo nuestro trabajo tiene 3 grandes bases</h2>
+    </section>
+
+    <section class="bases-section">
+        <div class="bases-grid">
+            <div class="base-card">
+                <i class="fa-regular fa-eye"></i>
+                <h3>Estética Visual</h3>
+                <p>Desarrollamos los ejes de contenido de tu marca y lo aterrizamos de manera creativa y visual para darle la personalidad adecuada y mantenerla siempre relevante.</p>
+            </div>
+            <div class="base-card">
+                <i class="fa-regular fa-star"></i>
+                <h3>Comunicación Inteligente</h3>
+                <p>Aterrizamos tus campañas a medios digitales de forma proactiva generando alto impacto en tu grupo objetivo para iniciar conversiones de fidelización.</p>
+            </div>
+            <div class="base-card">
+                <i class="fa-regular fa-lightbulb"></i>
+                <h3>Estrategia Analítica</h3>
+                <p>Obtenemos información en tiempo real del comportamiento de tu grupo objetivo para desarrollar la mejor estrategia digital y optimizar tu inversión.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="somos-section">
+        <div class="somos-header">
+            <span>Lo que hacemos</span>
+            <h2>SOMOS PURPLE</h2>
         </div>
 
-        <div class="news-card">
-
-            <img src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?q=80&w=1200&auto=format&fit=crop">
-
-            <div class="news-content">
-                <h3>Experiencia OLED inmersiva</h3>
-                <p>Calidad visual revolucionaria para entretenimiento premium.</p>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="circle-stat">100%</div>
+                <div class="stat-info">
+                    <h4>We think digital!</h4>
+                    <p>Fusionamos el arte, la creatividad y las plataformas digitales para potenciar al máximo la experiencia de tu comunidad.</p>
+                </div>
             </div>
+            <div class="stat-item">
+                <div class="circle-stat">100%</div>
+                <div class="stat-info">
+                    <h4>Fresh ideas & unique designs</h4>
+                    <p>Nacimos en los tiempos de la agilidad mediática, somos capaces de desarrollar estrategias en medios digitales a través del correcto uso de las nuevas tecnologías.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <section id="servicios" class="section-padding services-section">
+        <div class="section-header">
+            <h2 class="section-title">Lo que hacemos</h2>
+            <p class="section-desc">Fusionamos el arte, la creatividad y las plataformas digitales para potenciar al máximo la experiencia de las audiencias.</p>
         </div>
 
-        <div class="news-card">
-
-            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop">
-
-            <div class="news-content">
-                <h3>Hogar inteligente conectado</h3>
-                <p>Automatiza tu vida con ecosistemas inteligentes integrados.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Estrategia Digital</h3>
+                <p>Desde el análisis situacional de tu marca hasta el desarrollo e implementación de la estrategia digital orientada a resultados.</p>
             </div>
+            <div class="service-card">
+                <h3>Marketing de Contenidos</h3>
+                <p>Nos encargamos de la creación del concepto de tu idea, desarrollamos la personalidad de tu marca y creamos contenido estratégico.</p>
+            </div>
+            <div class="service-card">
+                <h3>Soluciones Web</h3>
+                <p>¿Necesitas una landing o una página web robusta y con ecommerce? Nosotros nos encargamos de crearla con la estrategia SEO y SEM necesaria para que tu web tenga tráfico relevante y resultados de negocio.</p>
+            </div>
+            <div class="service-card">
+                <h3>Producción Audiovisual</h3>
+                <p>Fotografía, video y animación para tus publicaciones, contenido para reels y TikToks. Cobertura de eventos.</p>
+            </div>
+        </div>
+    </section>
 
+    <section class="section-padding">
+        <div class="section-header">
+            <h2 class="section-title">¿Cómo podemos ayudarte?</h2>
+            <p class="section-desc">En Purple Digital hemos desarrollado campañas con proyección e impacto en el consumidor, creando así mejores oportunidades de ventas y branding.</p>
         </div>
 
-    </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600" alt="Proyecto Gastronómico 1">
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600" alt="Proyecto Gastronómico 2">
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600" alt="Proyecto Diseño">
+            </div>
+        </div>
+    </section>
 
-</section>
+    <section id="contacto" class="contact-section">
+        <div class="contact-left">
+            <h2>¿Comenzamos un proyecto?</h2>
+            <button class="btn-white" onclick="document.getElementById('form-name').focus();">Contáctanos</button>
+        </div>
+        
+        <div class="contact-right">
+            <div class="info-pane">
+                <h4>Ubicación</h4>
+                <p>Guayaquil, Ecuador</p>
 
-<footer>
+                <h4>Contáctanos</h4>
+                <p>
+                    hola@purple.ec<br>
+                    (+593) 95 984 6889
+                </p>
 
-    <h2>TechNova</h2>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
 
-    <p>
-        Innovación, diseño y tecnología premium.
-    </p>
-
-    <br>
-
-    <p>
-        © 2026 Todos los derechos reservados
-    </p>
-
-</footer>
-
-<script>
-
-const cards = document.querySelectorAll('.product-card');
-
-cards.forEach(card => {
-
-    card.addEventListener('mousemove', () => {
-        card.style.transform = 'translateY(-12px) scale(1.02)';
-    });
-
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = 'translateY(0px) scale(1)';
-    });
-
-});
-
-</script>
+            <form class="form-pane" onsubmit="event.preventDefault(); alert('¡Gracias por comunicarte con Purple! Nos pondremos en contacto contigo.');">
+                <div class="form-group">
+                    <input type="text" id="form-name" placeholder="Nombre" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Teléfono">
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Asunto">
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Mensaje" required></textarea>
+                </div>
+            </form>
+        </div>
+    </section>
 
 </body>
 </html>
